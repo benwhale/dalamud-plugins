@@ -2,7 +2,7 @@
 
 A custom Dalamud plugin repository for Final Fantasy XIV quality-of-life plugins: gear, inventory and glamour dresser housekeeping. Add it once and these plugins appear in the plugin installer, with updates delivered automatically.
 
-None of these plugins are on the official Dalamud plugin list.
+None of these plugins are on the official Dalamud plugin list. They're a personal project shared with friends, as is: not actively maintained, so they may stop working after a big game patch until they're updated.
 
 ## Installing
 
@@ -23,19 +23,16 @@ Adding the repository doesn't install anything by itself; it just makes the plug
 - Finds what's wasting space in your glamour dresser: items not on any plate, lookalikes, items you can rebuy, gear you can't wear, and items that belong in the armoire.
 - Turns loose pieces into outfit glamours, one outfit at a time, through the game's own outfit window.
 - Lists the pieces your outfit glamours are missing, and how to get each one.
-- Support: [GitHub issues](https://github.com/benwhale/dresser-tidy/issues).
 
 ## <img src="https://raw.githubusercontent.com/benwhale/sort-armoury-chest/main/images/icon.png" width="32" height="32" align="top"/> [Sort Armoury Chest](https://github.com/benwhale/sort-armoury-chest)
 
 - Clears out gear you've outgrown, never touching gearset items or upgrades for classes you've levelled.
 - Moves it to the armoire, a retainer or your chocobo saddlebag. Anything the armoire accepts goes to the armoire.
-- Support: [GitHub issues](https://github.com/benwhale/sort-armoury-chest/issues).
 
 ## <img src="https://raw.githubusercontent.com/benwhale/auto-gear-retainer/main/images/icon.png" width="32" height="32" align="top"/> [Auto Gear Retainer](https://github.com/benwhale/auto-gear-retainer)
 
 - Adds a Recommended Gear button to your retainer's gear window.
 - Equips the best spare gear their class can wear, never touching your gearsets.
-- Support: [GitHub issues](https://github.com/benwhale/auto-gear-retainer/issues).
 
 ## Disclaimer
 
