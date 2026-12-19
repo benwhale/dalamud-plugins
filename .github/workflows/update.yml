@@ -1,8 +1,13 @@
 name: Update repo.json
 
-# Rebuilds repo.json from the latest release of every plugin in plugins.json.
+# Rebuilds repo.json from the latest release of every plugin in plugins.json, copying each
+# plugin's latest.zip and icon into plugins/ here so the plugin repositories can be private.
+# Then starts a plugin's Auto-rebuild if stable Dalamud has moved to a newer API version.
 # Runs every 30 minutes, and whenever you click "Run workflow" on the Actions tab
 # (do that right after publishing a release if you don't want to wait).
+#
+# Needs the PLUGIN_REPOS_TOKEN secret: a fine-grained token with Contents (read), Actions
+# (read and write) and Issues (read) on the plugin repositories. See the README.
 
 on:
   schedule:
@@ -28,17 +33,24 @@ jobs:
 
       - name: Rebuild repo.json
         env:
+          PLUGIN_REPOS_TOKEN: ${{ secrets.PLUGIN_REPOS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_repo.py
 
       - name: Commit if it changed
         run: |
-          if git diff --quiet -- repo.json; then
+          git add repo.json
+          if [ -d plugins ]; then git add plugins; fi
+          if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repo.json
           git commit -m "Update repo.json"
           git push
+
+      - name: Start rebuilds for a new Dalamud API version
+        env:
+          PLUGIN_REPOS_TOKEN: ${{ secrets.PLUGIN_REPOS_TOKEN }}
+        run: python3 scripts/trigger_rebuilds.py
